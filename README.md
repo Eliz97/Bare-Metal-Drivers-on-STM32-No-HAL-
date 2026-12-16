@@ -30,3 +30,9 @@ Writing bare-metal drivers from scratch for the STM32F103 (Blue Pill) using the 
 - **SysTick Control and Status Register (STK_CTRL)**
   - Bit 0 (ENABLE): Starts the SysTick timer.
   - Bit 2 (CLKSOURCE): Selects processor clock.
+    
+- **STK_LOAD** (Address: 0xE000E014)
+  - SysTick Reload Value Register (sets the countdown period).
+
+- **STK_VAL** (Address: 0xE000E018)
+  - SysTick Current Value Register (reads the current countdown value / resets counter on write).
