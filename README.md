@@ -37,9 +37,11 @@ Writing bare-metal drivers from scratch for the STM32F103 (Blue Pill) using the 
 - **STK_VAL** (Address: 0xE000E018)
   - SysTick Current Value Register (reads the current countdown value / resets counter on write).
  
-- **GPIOA_CRL / GPIOA_ODR** (Address offset 0x0C):
+- **GPIOA_CRL / GPIOA_ODR** (Address offset 0x0C)
   -ODR0 (bit 0): Set to 1 when PA0 is in input mode to activate the internal pull-up resistor.
-- **GPIOA_IDR** (Input Data Register, address offset 0x08):
+  
+- **GPIOA_IDR** (Input Data Register, address offset 0x08)
   -IDR0 (bit 0): Reads the logic level of pin PA0 (0 when pressed to GND, 1 when floating high via pull-up).
-- **GPIOC_ODR** (Output Data Register, address offset 0x0C):
+  
+- **GPIOC_ODR** (Output Data Register, address offset 0x0C)
   -ODR13 (bit 13): Controls output state of pin PC13 (0 = LED ON, 1 = LED OFF).
