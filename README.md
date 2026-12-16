@@ -21,7 +21,9 @@ Writing bare-metal drivers from scratch for the STM32F103 (Blue Pill) using the 
 - **GPIO Output (LED):** Configured pin PC13 as a General Purpose Output Push-Pull to control the on-board LED.
 - **GPIO Input (Button):** Configured pin PA0 as an input with an internal pull-up resistor using the configuration (`CNF`) and output data (`ODR`) registers.
 - **SysTick Delay:** Implemented a precise software delay function using the ARM Cortex-M SysTick timer.
-- **Register Documentation:** Documented memory offsets and bitfields for all used registers (`RCC`, `GPIOx_CRL`, `GPIOx_ODR`, and `GPIOx_IDR`).### Week 1 Register Documentation
+- **Register Documentation:** Documented memory offsets and bitfields for all used registers (`RCC`, `GPIOx_CRL`, `GPIOx_ODR`, and `GPIOx_IDR`).
+  
+- ### Week 1 Register Documentation
 
 - **RCC_APB2ENR** (Offset: 0x18)
   - Bit 2 (IOPAEN): Enables clock for GPIO Port A (Set to 1)
