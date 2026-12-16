@@ -15,7 +15,13 @@ Writing bare-metal drivers from scratch for the STM32F103 (Blue Pill) using the 
 - **I2C SCL/SDA:** PB6 / PB7
 
 ---
-### Week 1 Register Documentation
+## Week 1: Blink from Registers & Button Input
+
+- **RCC Configuration:** Enabled the peripheral clocks for GPIOC and GPIOA via the Reset and Clock Control register (`RCC_APB2ENR`).
+- **GPIO Output (LED):** Configured pin PC13 as a General Purpose Output Push-Pull to control the on-board LED.
+- **GPIO Input (Button):** Configured pin PA0 as an input with an internal pull-up resistor using the configuration (`CNF`) and output data (`ODR`) registers.
+- **SysTick Delay:** Implemented a precise software delay function using the ARM Cortex-M SysTick timer.
+- **Register Documentation:** Documented memory offsets and bitfields for all used registers (`RCC`, `GPIOx_CRL`, `GPIOx_ODR`, and `GPIOx_IDR`).### Week 1 Register Documentation
 
 - **RCC_APB2ENR** (Offset: 0x18)
   - Bit 2 (IOPAEN): Enables clock for GPIO Port A (Set to 1)
@@ -37,11 +43,11 @@ Writing bare-metal drivers from scratch for the STM32F103 (Blue Pill) using the 
 - **STK_VAL** (Address: 0xE000E018)
   - SysTick Current Value Register (reads the current countdown value / resets counter on write).
  
-- **GPIOA_CRL / GPIOA_ODR** (Address offset 0x0C)
-  -ODR0 (bit 0): Set to 1 when PA0 is in input mode to activate the internal pull-up resistor.
-  
-- **GPIOA_IDR** (Input Data Register, address offset 0x08)
-  -IDR0 (bit 0): Reads the logic level of pin PA0 (0 when pressed to GND, 1 when floating high via pull-up).
-  
-- **GPIOC_ODR** (Output Data Register, address offset 0x0C)
-  -ODR13 (bit 13): Controls output state of pin PC13 (0 = LED ON, 1 = LED OFF).
+- **GPIOA_CRL / GPIOA_ODR** (Offset `0x00` / `0x0C`):
+  - `ODR0` (bit 0): Set to `1` to enable the internal pull-up resistor on PA0 when configured as an input.
+    
+- **GPIOA_IDR** (Offset `0x08`):
+  - `IDR0` (bit 0): Read-only bit capturing the state of PA0 (`0` when button pressed, `1` when pulled high).
+    
+- **GPIOC_ODR** (Offset `0x0C`):
+  - `ODR13` (bit 13): Controls the output state of PC13 (`0` turns the LED ON, `1` turns it OFF).
